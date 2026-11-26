@@ -35,5 +35,7 @@ export async function saveProduct(form: FormData) {
   if (result.error) throw new Error(result.error.code === "23505" ? "This product address is already in use." : "Could not save product.");
   revalidatePath("/admin/products");
   revalidatePath("/products");
+  revalidatePath("/");
+  revalidatePath("/sitemap.xml");
   revalidatePath("/products/[slug]", "page");
 }

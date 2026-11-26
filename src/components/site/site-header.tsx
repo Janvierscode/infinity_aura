@@ -11,6 +11,8 @@ const navigation = [
   { href: "/", label: "Home" },
   { href: "/ideas", label: "Innovation Lab" },
   { href: "/about", label: "About" },
+  { href: "/problems", label: "Problem Hub" },
+  { href: "/case-studies", label: "Case Studies" },
   { href: "/services", label: "Services" },
   { href: "/products", label: "Products" },
   { href: "/contact", label: "Contact" },

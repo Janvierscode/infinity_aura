@@ -1,6 +1,7 @@
 export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[];
 
 export type ContentStatus = "draft" | "published" | "archived";
+export type StudioPublication = { id: string; title: string; kind: "problem" | "case-study"; industry: string; body: string; outcome: string; published: boolean };
 export type EnquiryStatus = "new" | "read" | "in_progress" | "replied" | "closed" | "spam";
 export type CommentStatus = "visible" | "hidden";
 export type InvestmentLevel = "low" | "moderate" | "high";
@@ -196,6 +197,9 @@ export type SiteSettingsRow = AuditFields & {
 export type Database = {
   public: {
     Tables: {
+      studio_home: TableDefinition<{ id: boolean; headline: string; introduction: string }>;
+      studio_publications: TableDefinition<StudioPublication>;
+      problem_signals: TableDefinition<{ publication_id: string; member_id: string }>;
       product_interest: TableDefinition<{ product_id: string; email: string; created_at: string }>;
       products: TableDefinition<import("@/features/products/model").Product>;
       media_assets: TableDefinition<MediaAssetRow, Omit<Partial<MediaAssetRow>, "id" | "created_at">>;

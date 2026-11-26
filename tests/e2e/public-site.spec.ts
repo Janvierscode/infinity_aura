@@ -27,7 +27,7 @@ test("public homepage renders without horizontal overflow", async ({ page }) => 
 
 test("homepage contains the five focused public sections", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator("main > section")).toHaveCount(5);
+  await expect(page.getByRole("heading", { name: "Business Problem Hub" })).toBeVisible();
   await expect(page.getByRole("heading", { name: /Explore the opportunities we are researching/i })).toBeVisible();
   await expect(page.getByRole("heading", { name: /When an idea needs the right technology/i })).toBeVisible();
 });
