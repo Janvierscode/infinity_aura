@@ -86,12 +86,13 @@ test("light and dark themes render the same branded hero content", async ({ page
 });
 
 test("public themes have no horizontal overflow at target widths", async ({ page }) => {
+  await page.goto("/", { waitUntil: "domcontentloaded" });
   for (const theme of ["light", "dark"] as const) {
-    await page.goto("/");
     await page.evaluate(([key, value]) => localStorage.setItem(key, value), [themeKey, theme]);
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
     for (const width of [320, 390, 768, 1440]) {
       await page.setViewportSize({ width, height: 900 });
-      await page.goto("/");
       const dimensions = await page.evaluate(() => ({ client: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth }));
       expect(dimensions.scroll, `${theme} theme overflowed at ${width}px`).toBe(dimensions.client);
     }
