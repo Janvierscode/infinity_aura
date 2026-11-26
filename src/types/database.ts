@@ -196,6 +196,8 @@ export type SiteSettingsRow = AuditFields & {
 export type Database = {
   public: {
     Tables: {
+      product_interest: TableDefinition<{ product_id: string; email: string; created_at: string }>;
+      products: TableDefinition<import("@/features/products/model").Product>;
       media_assets: TableDefinition<MediaAssetRow, Omit<Partial<MediaAssetRow>, "id" | "created_at">>;
       site_settings: TableDefinition<SiteSettingsRow>;
       services: TableDefinition<ServiceRow, Omit<Partial<ServiceRow>, "id" | "created_at" | "updated_at">>;
@@ -209,6 +211,7 @@ export type Database = {
     };
     Views: Record<string, never>;
     Functions: {
+      join_product_list: { Args: { product_slug: string; contact_email: string }; Returns: undefined };
       is_app_admin: { Args: Record<PropertyKey, never>; Returns: boolean };
       submit_contact_enquiry: {
         Args: { p_name: string; p_email: string; p_phone?: string | null; p_organization?: string | null; p_subject?: string | null; p_message?: string | null; p_source_path?: string | null };

@@ -14,7 +14,7 @@ test("public homepage renders without horizontal overflow", async ({ page }) => 
 
   await page.goto("/");
   await expect(page).toHaveTitle(/Infinity Aura Technologies/);
-  await expect(page.getByRole("heading", { name: /Find a business idea worth building/i })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Real problems. Intelligent software. Meaningful impact/i })).toBeVisible();
 
   const dimensions = await page.evaluate(() => ({
     clientWidth: document.documentElement.clientWidth,
@@ -28,7 +28,7 @@ test("public homepage renders without horizontal overflow", async ({ page }) => 
 test("homepage contains the five focused public sections", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("main > section")).toHaveCount(5);
-  await expect(page.getByRole("heading", { name: /Start with an opportunity you can understand/i })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Explore the opportunities we are researching/i })).toBeVisible();
   await expect(page.getByRole("heading", { name: /When an idea needs the right technology/i })).toBeVisible();
 });
 
@@ -80,7 +80,7 @@ test("light and dark themes render the same branded hero content", async ({ page
     await expect(page.locator(".futuristic-hero")).toBeVisible();
     await expect(page.locator(".hero-grid")).toBeVisible();
     await expect(page.locator(".capability-row")).toContainText("Discover");
-    await expect(page.locator(".capability-row")).toContainText("Discuss");
+    await expect(page.locator(".capability-row")).toContainText("Pilot");
     await expect(page.locator(".code-window")).toContainText("build.ts");
   }
 });

@@ -4,6 +4,8 @@ import { FileText, Gauge, ImageIcon, Inbox, Lightbulb, LogOut, Settings } from "
 import { logout } from "@/features/auth/actions";
 
 const items = [
+  { href: "/admin/problems", label: "Problems", icon: Inbox },
+  { href: "/admin/products", label: "Products", icon: FileText },
   { href: "/admin", label: "Overview", icon: Gauge },
   { href: "/admin/ideas", label: "Ideas", icon: Lightbulb },
   { href: "/admin/services", label: "Services", icon: FileText },

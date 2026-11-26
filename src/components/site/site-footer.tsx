@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
-const companyLinks = [{ label: "Business Ideas", href: "/ideas" }, { label: "About", href: "/about" }, { label: "Services", href: "/services" }, { label: "Contact", href: "/contact" }];
+const companyLinks = [{ label: "Innovation Lab", href: "/ideas" }, { label: "About", href: "/about" }, { label: "Services", href: "/services" }, { label: "Contact", href: "/contact" }];
 const legalLinks = [{ label: "Privacy", href: "/privacy" }, { label: "Terms", href: "/terms" }];
 
 export function SiteFooter({ settings }: { settings: { tagline: string; public_email: string; city: string | null } }) {

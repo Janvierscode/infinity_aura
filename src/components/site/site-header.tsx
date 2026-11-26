@@ -9,9 +9,10 @@ import { createClient } from "@/lib/supabase/client";
 
 const navigation = [
   { href: "/", label: "Home" },
-  { href: "/ideas", label: "Business Ideas" },
+  { href: "/ideas", label: "Innovation Lab" },
   { href: "/about", label: "About" },
   { href: "/services", label: "Services" },
+  { href: "/products", label: "Products" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -37,7 +38,7 @@ export function SiteHeader() {
           {navigation.map((item) => <Link key={item.href} href={item.href} prefetch onClick={() => setOpen(false)}>{item.label}</Link>)}
           <ThemeSwitcher />
           <span className="member-nav-slot">{signedIn === null ? <span className="member-nav-placeholder" aria-hidden="true" /> : signedIn ? <Link className="member-nav-button" href="/account" onClick={() => setOpen(false)}>Account</Link> : <Link className="member-nav-button" href="/account/login" onClick={() => setOpen(false)}>Sign in</Link>}</span>
-          <Link className="button button-primary nav-cta" href="/ideas" onClick={() => setOpen(false)}>Explore ideas</Link>
+          <Link className="button button-primary nav-cta" href="/problems/submit" onClick={() => setOpen(false)}>Submit a problem</Link>
         </nav>
       </div>
     </header>
