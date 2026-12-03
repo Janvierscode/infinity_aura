@@ -12,10 +12,11 @@ export default async function ProductsPage({ searchParams }: {
 }) {
   const params = await searchParams;
   const query = typeof params.q === "string" ? params.q.trim().slice(0, 120) : "";
-  const stage = typeof params.stage === "string" ? params.stage : "";
+  const requestedStage = typeof params.stage === "string" ? params.stage : "";
   const { data, error } = await createPublicClient().from("products").select("name,slug,stage,overview").eq("published", true).order("name");
   if (error) throw new Error("Could not load the product catalogue.");
   const stages = [...new Set(data.map(product => product.stage))].sort();
+  const stage = stages.find(value => value === requestedStage) ?? "";
   const matches = data.filter(product => (!stage || product.stage === stage) &&
     (product.name + " " + product.overview).toLowerCase().includes(query.toLowerCase()));
   return (
@@ -27,12 +28,12 @@ export default async function ProductsPage({ searchParams }: {
             <label>Search products <input type="search" name="q" maxLength={120} defaultValue={query} /></label>
             <label>Development stage <select name="stage" defaultValue={stage}>
               <option value="">All stages</option>
-              {stage && !stages.some(value => value === stage) && <option value={stage}>Unavailable stage</option>}
               {stages.map(value => <option key={value}>{value}</option>)}
             </select></label>
             <button className="button button-primary" type="submit">Apply filters</button>
             {(query || stage) && <Link href="/products">Clear filters</Link>}
           </form>
+          {requestedStage && !stage && <p>That stage is no longer available. Showing results across all stages.</p>}
           {matches.length ? <ul>{matches.map(product =>
             <li key={product.slug}><Link href={`/products/${product.slug}`}>{product.name}</Link> · {product.stage}<p>{product.overview}</p></li>
           )}</ul> : <p>No products match these filters.</p>}
